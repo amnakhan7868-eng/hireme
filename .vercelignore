@@ -1,0 +1,7 @@
+# Only the static site and the config build script are needed on Vercel.
+supabase/
+.github/
+web/tests/
+node_modules/
+*.md
+!README.md

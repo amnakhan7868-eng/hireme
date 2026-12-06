@@ -1,0 +1,29 @@
+{
+  "name": "hirepilot",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "env:check": "node scripts/env.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "lint": "deno lint --config supabase/functions/deno.json supabase/functions",
+    "check:functions": "deno check --config supabase/functions/deno.json supabase/functions/agent/index.ts supabase/functions/agent-cron/index.ts supabase/functions/gmail-oauth/index.ts supabase/functions/ai/index.ts supabase/functions/delete-account/index.ts",
+    "test": "npm run test:db && npm run test:functions && npm run test:web && npm run test:scripts",
+    "test:db": "node scripts/test-db.mjs",
+    "test:functions": "deno test --allow-env --config supabase/functions/deno.json supabase/functions/_shared/",
+    "test:web": "node web/tests/smoke.js",
+    "test:scripts": "node --test scripts/env.test.mjs scripts/serve.test.mjs scripts/build-config.test.mjs",
+    "verify": "npm run lint && npm run check:functions && npm test",
+    "build:config": "node scripts/build-config.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.2.17",
+    "deno": "2.9.6",
+    "jsdom": "24.1.3",
+    "supabase": "3.5.0"
+  },
+  "description": "HirePilot AI: a personal job-search agent (Supabase + static web).",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script>try{var t=localStorage.getItem("hp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>HirePilot · Your job search, piloted</title>
+<meta name="description" content="HirePilot finds UN, NGO and private-sector jobs, tailors your CV and cover letter for each one, and drafts every email for your approval."><link rel="canonical" href="https://hirepilot-nine.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="HirePilot"><meta property="og:url" content="https://hirepilot-nine.vercel.app/">
+<meta property="og:title" content="HirePilot · Your job search, piloted"><meta property="og:description" content="HirePilot finds UN, NGO and private-sector jobs, tailors your CV and cover letter for each one, and drafts every email for your approval.">
+<meta property="og:image" content="https://hirepilot-nine.vercel.app/og.jpg"><meta property="og:image:secure_url" content="https://hirepilot-nine.vercel.app/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HirePilot: Your job search, piloted. Matched jobs with match scores.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="HirePilot · Your job search, piloted"><meta name="twitter:description" content="HirePilot finds UN, NGO and private-sector jobs, tailors your CV and cover letter for each one, and drafts every email for your approval."><meta name="twitter:image" content="https://hirepilot-nine.vercel.app/og.jpg"><meta name="twitter:image:alt" content="HirePilot: Your job search, piloted.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; worker-src blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdnjs.cloudflare.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+/* HirePilot — "paper & glass". Warm paper, deep ink, one cobalt accent, frosted panels over a slow aurora, a serif
+   display face for titles and numbers. Old token names (--teal, --soft, --navy, --bad, --pri, --card...) stay as
+   aliases because inline styles in the JS use them. */
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+:root{
+ --wall:#f3f1ec;--aurora-1:#a9bfff;--aurora-2:#9fdccf;--aurora-3:#ffcfa6;
+ --ink:#15171c;--mut:#4d535e;--faint:#666d79;
+ --glass:rgba(255,255,255,.58);--glass-strong:rgba(255,255,255,.78);--edge:rgba(255,255,255,.7);
+ --line:rgba(21,23,28,.09);--line2:rgba(21,23,28,.16);--fill:rgba(21,23,28,.05);--fill-h:rgba(21,23,28,.085);
+ --pri:#2f5bd7;--pri-h:#2449b8;--pri-soft:rgba(47,91,215,.10);--pri-ink:#2549b3;--on-pri:#fff;
+ --ok:#137045;--ok-soft:rgba(19,112,69,.11);--warn:#965409;--warn-soft:rgba(214,137,16,.14);--bad:#b8322a;--bad-soft:rgba(184,50,42,.09);
+ --sh:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(21,23,28,.04),0 12px 32px -12px rgba(21,23,28,.16);
+ --sh-lg:0 1px 0 rgba(255,255,255,.7) inset,0 30px 80px -20px rgba(21,23,28,.35);
+ --blur:saturate(160%) blur(22px);
+ --r:20px;--r-sm:11px;--ease:cubic-bezier(.2,.75,.2,1);
+ --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",sans-serif;
+ --bg:var(--wall);--card:var(--glass);--teal:var(--pri);--soft:var(--pri-soft);--navy:var(--ink);
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --wall:#0b0d12;--aurora-1:#24429f;--aurora-2:#0d5a53;--aurora-3:#6b3916;
+ --ink:#eef0f4;--mut:#aab1be;--faint:#8c94a2;
+ --glass:rgba(20,23,31,.56);--glass-strong:rgba(26,29,39,.78);--edge:rgba(255,255,255,.08);
+ --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--fill:rgba(255,255,255,.055);--fill-h:rgba(255,255,255,.09);
+ --pri:#7f9fff;--pri-h:#a3bbff;--pri-soft:rgba(127,159,255,.15);--pri-ink:#adc1ff;--on-pri:#0b1020;
+ --ok:#53d394;--ok-soft:rgba(83,211,148,.14);--warn:#f3b562;--warn-soft:rgba(243,181,98,.14);--bad:#ff8579;--bad-soft:rgba(255,133,121,.13);
+ --sh:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px -16px rgba(0,0,0,.65);--sh-lg:0 1px 0 rgba(255,255,255,.06) inset,0 40px 90px -20px rgba(0,0,0,.8);
+ color-scheme:dark}}
+:root[data-theme=dark]{
+ --wall:#0b0d12;--aurora-1:#24429f;--aurora-2:#0d5a53;--aurora-3:#6b3916;
+ --ink:#eef0f4;--mut:#aab1be;--faint:#8c94a2;
+ --glass:rgba(20,23,31,.56);--glass-strong:rgba(26,29,39,.78);--edge:rgba(255,255,255,.08);
+ --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--fill:rgba(255,255,255,.055);--fill-h:rgba(255,255,255,.09);
+ --pri:#7f9fff;--pri-h:#a3bbff;--pri-soft:rgba(127,159,255,.15);--pri-ink:#adc1ff;--on-pri:#0b1020;
+ --ok:#53d394;--ok-soft:rgba(83,211,148,.14);--warn:#f3b562;--warn-soft:rgba(243,181,98,.14);--bad:#ff8579;--bad-soft:rgba(255,133,121,.13);
+ --sh:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px -16px rgba(0,0,0,.65);--sh-lg:0 1px 0 rgba(255,255,255,.06) inset,0 40px 90px -20px rgba(0,0,0,.8);
+ color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:15px/1.6 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+ background:radial-gradient(1000px 700px at 90% -10%,color-mix(in srgb,var(--aurora-1) 55%,transparent),transparent 60%),radial-gradient(900px 640px at -5% 108%,color-mix(in srgb,var(--aurora-3) 45%,transparent),transparent 60%),var(--wall);background-attachment:fixed}
+/* layers: aurora (-2) < grain (-1) < content */
+#aurora{position:fixed;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity 1.2s var(--ease)}#aurora.on{opacity:1}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--grain);opacity:.06;mix-blend-mode:multiply}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body::before{opacity:.09;mix-blend-mode:screen}}:root[data-theme=dark] body::before{opacity:.09;mix-blend-mode:screen}
+a{color:var(--pri-ink);text-underline-offset:3px}a:hover{color:var(--pri-h)}
+::selection{background:color-mix(in srgb,var(--pri) 25%,transparent)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:10px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.muted{color:var(--faint)}
+
+/* top progress line while anything is working */
+#progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;overflow:hidden}
+#progress::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,var(--pri),transparent);animation:slide 1.1s var(--ease) infinite}
+body.working #progress{opacity:1}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+/* glass surfaces */
+nav,.card,.auth-card,.t{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(250,249,246,.96);--glass-strong:rgba(255,255,255,.98)}
+ @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:rgba(22,25,33,.97);--glass-strong:rgba(28,31,41,.98)}}:root[data-theme=dark]{--glass:rgba(22,25,33,.97);--glass-strong:rgba(28,31,41,.98)}}
+
+/* ---------- shell ---------- */
+#app{display:none;min-height:100vh}body.in #app{display:flex}
+nav{width:252px;flex-shrink:0;position:sticky;top:14px;height:calc(100vh - 28px);margin:14px 0 14px 14px;padding:20px 12px 14px;overflow:auto;display:flex;flex-direction:column;gap:2px;
+ background:var(--glass);border:1px solid var(--edge);border-radius:24px;box-shadow:var(--sh);color:var(--ink)}
+nav h1{display:flex;align-items:center;gap:10px;margin:0 8px 22px;font:400 25px/1 var(--serif);letter-spacing:-.01em}
+.logo,.logo-lg{display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#3d6af0,#1e3fae);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 10px -3px rgba(47,91,215,.55)}
+nav h1 .logo{width:30px;height:30px;border-radius:9px}nav h1 .logo svg{width:16px;height:16px;stroke-width:2.1}
+nav .item{display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;min-height:36px;padding:8px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--mut);
+ font:500 14px var(--sans);letter-spacing:-.01em;text-align:left;cursor:pointer;margin:0;box-shadow:none;transition:background .2s var(--ease),color .2s var(--ease)}
+nav .item svg{opacity:.85}
+nav .item:hover{background:var(--fill);color:var(--ink)}
+nav .item.on{color:var(--ink);background:var(--glass-strong);border-color:var(--edge);box-shadow:0 1px 2px rgba(21,23,28,.06),0 6px 14px -8px rgba(21,23,28,.25);view-transition-name:navsel}
+nav .item.on svg{color:var(--pri);opacity:1}
+nav .item b{margin-left:auto;min-width:20px;text-align:center;background:var(--pri);color:var(--on-pri);border-radius:99px;padding:0 6px;font-size:11px;font-weight:650;line-height:19px;font-variant-numeric:tabular-nums}
+nav .sep{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:18px 11px 6px}
+nav{scrollbar-width:none;-ms-overflow-style:none}nav::-webkit-scrollbar{display:none}
+.nav-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.nav-foot .signout{flex:1;margin:0}
+.theme-btn{flex:none;width:36px;height:36px;min-height:0;padding:0;margin:0;border-radius:11px;background:var(--fill);background-image:none;border:1px solid transparent;color:var(--mut);box-shadow:none}
+.theme-btn:hover{background:var(--fill-h);color:var(--ink)}.theme-btn svg{width:17px;height:17px}
+.auth-theme{position:fixed;top:18px;right:18px;z-index:30}.auth-theme .theme-btn{background:var(--glass);border-color:var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--sh)}
+@media(max-height:820px){nav{padding-top:16px}nav h1{margin-bottom:14px}nav .item{min-height:32px;padding:6px 11px}nav .sep{margin:12px 11px 4px}}
+@media(max-height:720px){nav{padding-top:12px;padding-bottom:10px}nav h1{margin-bottom:8px;font-size:23px}nav .item{min-height:29px;padding:4px 11px;font-size:13.5px}nav .sep{margin:8px 11px 2px}.nav-foot{padding-top:6px}}
+.agent-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.agent-foot .status{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px;min-width:0}
+.agent-foot .status .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft);flex:none}
+.agent-foot .acts{display:flex;flex-wrap:wrap;gap:8px}.agent-foot .acts button{margin:0}
+.agent-foot .setup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--mut);font-size:13.5px}
+html.theme-vt::view-transition-old(root),html.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.theme-vt::view-transition-group(navsel){animation:none}
+main{flex:1;min-width:0;padding:44px 48px 72px}
+main>*{max-width:1080px;margin-left:auto;margin-right:auto}
+h2{font:400 46px/1.02 var(--serif);letter-spacing:-.015em;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 30px;max-width:70ch;font-size:15.5px}
+
+/* ---------- cards ---------- */
+.card{position:relative;background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--sh)}
+.card:not(.stat)>b:first-child,.card>summary b{font:600 15.5px var(--sans);letter-spacing:-.015em}
+.card.solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong);transition:border-color .2s,box-shadow .2s}
+.card.solid:hover{border-color:var(--line2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.grid .card{margin:0}
+.stat b{display:block;font:400 46px/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+.stat span{display:block;margin-top:10px;color:var(--mut);font-size:12.5px;font-weight:500}
+.card .stat b{font-size:34px}
+.note{background:var(--pri-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--pri) 18%,transparent);border-radius:14px;padding:12px 15px;font-size:14px;line-height:1.55;margin-bottom:16px}
+.out{white-space:pre-wrap;background:var(--fill);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;min-height:52px;font-size:14px;line-height:1.7}
+.out.thinking{color:var(--faint);background:linear-gradient(90deg,var(--fill) 0%,var(--fill-h) 40%,var(--fill) 80%) 0 0/300% 100%;animation:shimmer 1.6s linear infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.entry{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:12px}.entry.unread{box-shadow:inset 3px 0 0 var(--pri);padding-left:14px}
+.src{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+details summary{cursor:pointer;margin:6px 0;font-weight:600}details.card summary{margin:0}
+
+/* top recommendations */
+.rec{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:12px;margin:8px -12px 0;border-radius:14px;cursor:pointer;transition:background .2s var(--ease)}
+.rec:hover{background:var(--fill)}.rec b{font-weight:600}.rec small{display:block;color:var(--mut);margin-top:3px;font-size:13px;line-height:1.5}
+
+/* score ring */
+.ring{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;flex:none;vertical-align:middle;margin-right:6px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.2}.ring .tr{stroke:var(--fill-h)}
+.ring .vl{stroke-linecap:round;stroke-dasharray:var(--p) 100;animation:ring .9s var(--ease) both}
+.ring b{position:relative;font:600 12.5px var(--sans);font-variant-numeric:tabular-nums}
+.ring.hi .vl{stroke:var(--ok)}.ring.mid .vl{stroke:var(--pri)}.ring.lo .vl{stroke:var(--warn)}
+@keyframes ring{from{--p:0}}
+
+/* empty states */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 16px 18px;color:var(--mut)}
+.empty>svg.i{width:22px;height:22px;padding:13px;box-sizing:content-box;border-radius:50%;background:var(--pri-soft);color:var(--pri);margin-bottom:12px}
+.empty b{font:400 23px var(--serif);color:var(--ink);letter-spacing:-.01em}.empty p{margin:6px 0 14px;max-width:46ch;font-size:14px}
+
+/* ---------- forms ---------- */
+label{display:inline-block;font-size:13px;color:var(--mut);font-weight:550;margin-top:2px}
+input,textarea,select{width:100%;min-height:42px;padding:10px 13px;border:1px solid var(--line2);border-radius:var(--r-sm);background:color-mix(in srgb,var(--glass-strong) 80%,transparent);color:var(--ink);font:inherit;font-size:15px;margin:6px 0 14px;
+ transition:border-color .18s,box-shadow .18s,background .18s}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+input:hover,textarea:hover,select:hover{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent);background:var(--glass-strong)}
+input.invalid,textarea.invalid,select.invalid{border-color:var(--bad);box-shadow:0 0 0 4px var(--bad-soft)}
+small.err{display:block;color:var(--bad);font-size:12.5px;font-weight:500;margin:-8px 0 12px}small.err:empty{display:none}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a919c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;min-height:0;padding:0;accent-color:var(--pri);vertical-align:-3px;cursor:pointer}
+input[type=file]{padding:9px;cursor:pointer}input[type=file]::file-selector-button{font:600 13px var(--sans);border:1px solid var(--line2);background:var(--glass-strong);color:var(--ink);border-radius:9px;padding:6px 12px;margin-right:10px;cursor:pointer}
+input:disabled,textarea:disabled{opacity:.7;cursor:not-allowed}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+
+/* ---------- buttons ---------- */
+button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 16px;margin:4px 6px 4px 0;border:1px solid transparent;border-radius:12px;
+ background:var(--pri);background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0));color:var(--on-pri);font:600 14px var(--sans);letter-spacing:-.01em;cursor:pointer;
+ box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 1px 2px rgba(21,23,28,.12),0 6px 14px -8px color-mix(in srgb,var(--pri) 70%,transparent);transition:background-color .2s,transform .12s,box-shadow .2s,opacity .2s}
+button:hover{background-color:var(--pri-h)}
+button:active{transform:translateY(1px) scale(.985)}
+button.g{background:var(--glass-strong);background-image:none;color:var(--ink);border-color:var(--line2);box-shadow:0 1px 2px rgba(21,23,28,.05)}
+button.g:hover{background:var(--fill-h)}
+button.g svg{color:var(--pri)}
+button.link{background:none;border:0;box-shadow:none;color:var(--pri-ink);padding:6px 0;min-height:0}button.link:hover{background:none;text-decoration:underline}
+button:disabled{opacity:.55;cursor:progress;transform:none}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+a>button{text-decoration:none}
+
+/* ---------- pills, tables, chart, chat ---------- */
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--pri-soft);color:var(--pri-ink);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;line-height:21px;white-space:nowrap}
+.pill.b{background:var(--bad-soft);color:var(--bad)}.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.n{background:var(--fill-h);color:var(--mut)}.pill.w{background:var(--warn-soft);color:var(--warn)}.gaps{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin:6px 0 4px}.gaps>.muted{font-size:12px;margin-right:8px}
+a .pill,a.pill{text-decoration:none;cursor:pointer}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-align:left;padding:8px 10px 10px;border-bottom:1px solid var(--line2)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}tr:hover td{background:var(--fill)}
+td input,td select{margin:0;padding:6px 10px;min-height:34px;font-size:14px}td select{min-width:150px;padding-right:30px}td input[type=date]{min-width:146px}td:first-child{min-width:170px}.tw{overflow-x:auto}
+.bar{display:flex;align-items:flex-end;justify-content:space-around;gap:12px;height:116px;padding:8px 8px 0;border-bottom:1px solid var(--line2)}
+.bar div{flex:0 1 30px;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 70%,#fff),var(--pri));border-radius:8px 8px 3px 3px;min-height:4px;position:relative;transform-origin:bottom;animation:grow .7s var(--ease) both}
+.bar small{position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleY(0)}}
+.msg{padding:11px 15px;border-radius:18px;margin:8px 0;white-space:pre-wrap;max-width:80%}.msg.a{background:var(--fill-h)}.msg.u{background:var(--pri);color:var(--on-pri);margin-left:auto}
+
+/* ---------- notifications ---------- */
+.toasts{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;flex-direction:column-reverse;gap:10px;width:min(400px,calc(100% - 32px));pointer-events:none}
+.t{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:14px 14px 16px;border-radius:16px;overflow:hidden;pointer-events:auto;
+ background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--sh-lg);color:var(--ink);font-size:14px;line-height:1.45;animation:tin .32s var(--ease) both}
+.t.out{animation:tout .22s ease-in both}
+.t-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px}.t-ic svg{width:16px;height:16px;stroke-width:2.2}
+.t-success .t-ic{background:var(--ok-soft);color:var(--ok)}.t-error .t-ic{background:var(--bad-soft);color:var(--bad)}.t-warning .t-ic{background:var(--warn-soft);color:var(--warn)}.t-info .t-ic{background:var(--pri-soft);color:var(--pri)}
+.t-body{display:flex;flex-direction:column;gap:2px;min-width:0}.t-body b{font-weight:650}
+.t-cd{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;color:var(--warn);font-variant-numeric:tabular-nums}
+.t-act{align-self:flex-start;margin:8px 0 0;min-height:30px;padding:4px 12px;font-size:13px}
+.t-x{min-height:0;width:28px;height:28px;padding:0;margin:0;border-radius:8px;background:none;color:var(--faint);box-shadow:none;border:0}.t-x:hover{background:var(--fill-h);color:var(--ink)}
+.t-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;background:currentColor;opacity:.35;animation:life var(--life) linear both}
+.t-success .t-bar{color:var(--ok)}.t-error .t-bar{color:var(--bad)}.t-warning .t-bar{color:var(--warn)}.t-info .t-bar{color:var(--pri)}
+.t.held .t-bar{animation-play-state:paused}
+@keyframes tin{from{opacity:0;transform:translateY(12px) scale(.98)}}@keyframes tout{to{opacity:0;transform:translateX(16px)}}@keyframes life{to{transform:scaleX(0)}}
+
+/* ---------- sign-in ---------- */
+#auth{display:none;min-height:100vh;align-items:center;justify-content:center;gap:72px;padding:40px 24px;max-width:1080px;margin:0 auto}
+body:not(.in) #auth[style*="block"]{display:flex!important}
+.hero{flex:1;max-width:520px;animation:rise .6s var(--ease) both}
+.hero .brand{display:flex;align-items:center;gap:12px;font:400 26px var(--serif);margin-bottom:46px}
+.logo-lg{width:38px;height:38px;border-radius:11px}.logo-lg svg{width:20px;height:20px;stroke-width:2.1}
+.hero h1{font:400 clamp(48px,6.4vw,78px)/.98 var(--serif);letter-spacing:-.02em;margin:0 0 22px}
+.hero h1 em{font-style:italic;color:var(--pri)}
+.hero>p{font-size:17px;color:var(--mut);max-width:44ch;margin:0 0 28px}
+.hero ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.hero li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:14.5px;color:var(--mut)}.hero li b{color:var(--ink);font-weight:600}
+.hero li svg{color:var(--pri);margin-top:2px}
+.auth-card{width:400px;flex:none;padding:34px 32px 28px;border-radius:26px;background:var(--glass);box-shadow:var(--sh-lg);animation:rise .6s .08s var(--ease) both}
+.auth-card h2{font-size:38px}.auth-card .sub{margin-bottom:22px}
+.auth-actions{display:flex;gap:4px;margin-top:4px}.auth-actions button{flex:1}
+#am{margin:12px 0 0;font-size:14px;color:var(--bad)}#am:empty{display:none}
+
+/* ---------- motion ---------- */
+main.enter>*{animation:rise .5s var(--ease) both}
+main.enter>*:nth-child(2){animation-delay:.03s}main.enter>*:nth-child(3){animation-delay:.07s}main.enter>*:nth-child(4){animation-delay:.11s}
+main.enter>*:nth-child(5){animation-delay:.15s}main.enter>*:nth-child(6){animation-delay:.19s}main.enter>*:nth-child(n+7){animation-delay:.23s}
+main.enter .grid>.card{animation:rise .5s var(--ease) both}main.enter .grid>.card:nth-child(2){animation-delay:.05s}main.enter .grid>.card:nth-child(3){animation-delay:.1s}main.enter .grid>.card:nth-child(4){animation-delay:.15s}main.enter .grid>.card:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:var(--ease)}
+::view-transition-group(navsel){animation-duration:.34s;animation-timing-function:var(--ease)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1040px){main{padding:36px 28px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#auth{gap:40px}}
+@media(max-width:860px){#auth{flex-direction:column;justify-content:flex-start;gap:28px;padding-top:56px}.hero{max-width:none}.hero .brand{margin-bottom:24px}.auth-card{width:100%;max-width:440px}}
+/* ---------- phone navigation ---------- */
+#mtop,#mtabs,#msheet{display:none}
+:root{--bar:rgba(255,255,255,.9)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bar:rgba(22,25,34,.92)}}:root[data-theme=dark]{--bar:rgba(22,25,34,.92)}
+.icon-btn{position:relative;flex:none;width:40px;height:40px;min-height:0;padding:0;margin:0;border-radius:12px;background:var(--fill);background-image:none;border:1px solid transparent;color:var(--ink);box-shadow:none}
+.icon-btn:hover{background:var(--fill-h)}.icon-btn svg{width:19px;height:19px}
+.icon-btn b,.mt-ic b{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--pri);color:var(--on-pri);font:700 10.5px/18px var(--sans);text-align:center;box-shadow:0 0 0 2px var(--glass-strong)}
+@media(max-width:760px){
+ body.in #app{display:block}
+ #nav{display:none}
+ #mtop{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:center;gap:8px;margin:8px 10px 0;padding:7px 8px 7px 10px;border-radius:18px;
+  background:var(--bar);border:1px solid var(--edge);box-shadow:var(--sh);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+ #mtop .mt-brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0;margin:0;padding:0;min-height:40px;background:none;border:0;box-shadow:none;color:var(--ink);font:400 22px var(--serif);letter-spacing:-.01em;justify-content:flex-start}
+ #mtop .mt-brand .logo{width:30px;height:30px;border-radius:9px}#mtop .mt-brand .logo svg{width:16px;height:16px;stroke-width:2.1}
+ #mtop .icon-btn[aria-current]{background:var(--pri-soft);color:var(--pri)}
+ #mtabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:24px;
+  background:var(--bar);border:1px solid var(--edge);box-shadow:var(--sh-lg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+ .mtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;margin:0;padding:4px 2px;border:0;border-radius:18px;background:none;background-image:none;box-shadow:none;
+  color:var(--mut);font:600 11px/1.1 var(--sans);letter-spacing:0;transition:color .2s var(--ease)}
+ .mtab:hover{background:none;color:var(--ink)}.mtab:active{transform:scale(.96)}
+ .mt-ic{position:relative;display:grid;place-items:center;width:54px;height:30px;border-radius:16px;transition:background .25s var(--ease)}
+ .mt-ic svg{width:21px;height:21px}
+ .mtab.on{color:var(--ink)}.mtab.on .mt-ic{background:var(--pri-soft);color:var(--pri);view-transition-name:tabsel}
+ #msheet{position:fixed;inset:0;z-index:60;display:block}#msheet[hidden]{display:none}
+ .ms-backdrop{position:absolute;inset:0;background:rgba(8,10,16,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s var(--ease)}
+ .ms-panel{position:absolute;left:0;right:0;bottom:0;max-height:84vh;overflow:auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;
+  background:var(--glass-strong);border:1px solid var(--edge);border-bottom:0;box-shadow:var(--sh-lg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);transform:translateY(100%);transition:transform .34s var(--ease);overscroll-behavior:contain}
+ #msheet.open .ms-backdrop{opacity:1}#msheet.open .ms-panel{transform:none}
+ .ms-handle{width:40px;height:5px;border-radius:3px;background:var(--line2);margin:4px auto 10px}
+ .ms-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px}.ms-head h2{font-size:30px;margin:0}
+ .ms-group{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:16px 4px 8px}
+ .ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .ms-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:88px;margin:0;padding:14px;border-radius:18px;text-align:left;
+  background:var(--glass);background-image:none;border:1px solid var(--edge);box-shadow:none;color:var(--ink);font:600 14px/1.3 var(--sans)}
+ .ms-tile:hover{background:var(--fill-h)}.ms-tile .ti{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--pri-soft);color:var(--pri)}
+ .ms-tile[aria-current]{border-color:color-mix(in srgb,var(--pri) 45%,transparent);box-shadow:0 0 0 3px var(--pri-soft)}
+ .ms-signout{width:100%;margin:18px 0 0;justify-content:center;background:var(--fill);background-image:none;border:1px solid transparent;color:var(--bad);box-shadow:none}.ms-signout:hover{background:var(--bad-soft)}
+ main{padding:20px 16px calc(112px + env(safe-area-inset-bottom,0px))}.row{grid-template-columns:1fr}
+ h2{font-size:36px}.stat b{font-size:36px}.card{padding:18px;border-radius:18px}
+ button{min-height:44px}.toasts{right:12px;left:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:auto}.t{background:var(--bar)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){nav,.card,.auth-card,.t{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--wall)}#aurora{display:none}}
+</style></head><body><canvas id="aurora" aria-hidden="true"></canvas><div id="progress" aria-hidden="true"></div><div id="auth"></div><div id="toast" class="toasts" role="region" aria-label="Notifications"></div><div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="config.js"></script>
+<script src="ui.js"></script>
+<script src="agent.js"></script>
+<script>
+// Views in nav order. "|" starts a nav group heading.
+const VIEWS=["Dashboard","Alerts","|Job search","Master CV","Find Jobs","Apply","Outbox","Networking","Application Tracker","|Tools","AI CV Optimizer","Cover Letter Generator","Interview Coach","LinkedIn Optimizer","Career Growth Advisor","My Career Profile","Settings"];
+const SECTORS=["UN","IFI","NGO","Government","Corporate","Startup","Other"];
+const STAGES=["Interested","To Apply","Applied","Assessment","Interview Scheduled","Interview Completed","Offer Received","Rejected"];
+const PF=[["name","Full name"],["designation","Current designation"],["exp","Years / summary of experience"],["targets","Target job titles"],["industries","Preferred industries"],["locations","Locations & remote/hybrid/on-site"],["salary","Expected salary range"],["skills","Skills"],["certs","Qualifications & certifications"],["linkedin","LinkedIn URL"],["goals","Career goals"]];
+const CFG0={min_match:60,follow_up_days:7,daily_send_cap:15,agent_enabled:true,notify_email:true};
+const blank=()=>({profile:{},jobs:[],li:{},mocks:0,alert:"off",growth:"",docs:[],master:{},prefs:{},cfg:{...CFG0},sources:{},contacts:[],outbox:[],inbox:[],notes:[],status:{},lastRun:null});
+let S=blank(),view=0,sel=null,mock=[],busy=false,sb=null,USER=null,SNAP={p:"",j:{},l:""};
+const PM={name:"full_name",designation:"designation",exp:"experience",targets:"target_titles",industries:"industries",locations:"locations",salary:"salary_range",skills:"skills",certs:"certifications",linkedin:"linkedin_url",goals:"career_goals",cv:"cv_text",parsed:"parsed_summary"};
+const chk=async p=>{const r=await p;if(r.error)throw r.error;return r.data};
+const profRow=()=>{const r={id:USER.id,growth_plan:S.growth||"",alert_frequency:S.alert||"off",master_cv:S.master||{},search_prefs:S.prefs||{},...S.cfg};for(const k in PM)r[PM[k]]=S.profile[k]||"";return r};
+const jobRow=j=>({id:j.id,user_id:USER.id,title:j.title,company:j.company||"",location:j.location||"",description:j.desc||"",url:j.url||"",deadline:j.deadline||null,fingerprint:j.fp||norm(j.title+(j.company||"")),score:j.score??null,why:j.why??null,missing:j.missing||[],ats_score:j.ats??null,ats_report:j.atsText??null,prep_plan:j.plan??null,apply_email:j.applyEmail||null,dismissed:!!j.dismissed,sector:j.sector||null});
+const appRow=j=>({user_id:USER.id,job_id:j.id,status:j.status||"Interested",applied_on:j.applied||null,interview_on:j.interview||null,follow_up_on:j.followup||null,notes:j.notes||"",channel:j.channel||"portal",screening_answers:j.answers||null});
+const liRow=()=>({original:S.li.input||null,improved:{out:S.li.out||"",tips:S.li.tips||""},score:S.li.score??null});
+let q=Promise.resolve();
+function save(){q=q.then(sync).catch(e=>toast("Save failed: "+(e.message||e)));return q}
+async function sync(){if(!USER)return;
+ const pr=profRow(),ps=JSON.stringify(pr);if(ps!==SNAP.p){await chk(sb.from("profiles").upsert(pr));SNAP.p=ps}
+ const seen=new Set();
+ for(const j of S.jobs.slice()){seen.add(j.id);let sn=SNAP.j[j.id];const jr=jobRow(j),ar=appRow(j);
+  if(!sn){const {error}=await sb.from("jobs").insert(jr);
+   if(error){if(error.code==="23505"){S.jobs=S.jobs.filter(x=>x.id!==j.id);toast("That vacancy is already in your list.");render();continue}throw error}
+   const ad=await chk(sb.from("applications").insert(ar).select("id").single());if(ad)j.appId=ad.id;sn=SNAP.j[j.id]={job:JSON.stringify(jr),app:JSON.stringify(ar)}}
+  else{if(JSON.stringify(jr)!==sn.job){await chk(sb.from("jobs").update(jr).eq("id",j.id));sn.job=JSON.stringify(jr)}
+   if(JSON.stringify(ar)!==sn.app){await chk(sb.from("applications").update(ar).eq("job_id",j.id));sn.app=JSON.stringify(ar)}}
+  if(j.cv&&j.cv!==sn.cv){await chk(sb.from("cv_versions").insert({user_id:USER.id,job_id:j.id,content:j.cv}));sn.cv=j.cv}
+  if(j.cover&&j.cover!==sn.cover){await chk(sb.from("cover_letters").insert({user_id:USER.id,job_id:j.id,style:j.coverStyle||null,content:j.cover}));sn.cover=j.cover}}
+ for(const id of Object.keys(SNAP.j))if(!seen.has(id)){await chk(sb.from("jobs").delete().eq("id",id));delete SNAP.j[id]}
+ if(S.li.input||S.li.out||S.li.score!=null){const lr=liRow(),ls=JSON.stringify(lr);if(ls!==SNAP.l){
+  if(S.li.id)await chk(sb.from("linkedin_reviews").update(lr).eq("id",S.li.id));else{const d=await chk(sb.from("linkedin_reviews").insert({user_id:USER.id,...lr}).select("id").single());S.li.id=d.id}
+  SNAP.l=ls}}}
+async function loadAll(){
+ const [p,j,a,c,cl,li,d,ss]=await Promise.all([sb.from("profiles").select("*").eq("id",USER.id).maybeSingle(),sb.from("jobs").select("*").order("first_seen_at",{ascending:false}),sb.from("applications").select("*"),
+  sb.from("cv_versions").select("job_id,content").order("created_at",{ascending:false}),sb.from("cover_letters").select("job_id,content,style").order("created_at",{ascending:false}),
+  sb.from("linkedin_reviews").select("*").order("created_at",{ascending:false}).limit(1),sb.from("documents").select("id,filename,storage_path").order("created_at",{ascending:false}),
+  sb.from("interview_sessions").select("id",{count:"exact",head:true}).not("feedback","is",null)]);
+ const [src,ct,ob,ib,nt]=await Promise.all([sb.from("job_sources").select("*"),sb.from("contacts").select("*").order("created_at",{ascending:false}),
+  sb.from("outbox").select("*").order("created_at",{ascending:false}).limit(200),sb.from("inbox_messages").select("*").order("received_at",{ascending:false}).limit(100),
+  sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(150)]);
+ for(const r of [p,j,a,c,cl,li,d,ss,src,ct,ob,ib,nt])if(r.error)throw r.error;
+ const pr=p.data||{},status=S.status||{};S={...blank(),mocks:ss.count||0,alert:pr.alert_frequency||"off",growth:pr.growth_plan||"",docs:d.data||[],master:pr.master_cv||{},prefs:pr.search_prefs||{},
+  contacts:ct.data||[],outbox:ob.data||[],inbox:ib.data||[],notes:nt.data||[],status:{...status,gmail:pr.gmail_email||null},lastRun:pr.last_agent_run_at||null};
+ for(const k in CFG0)if(pr[k]!=null)S.cfg[k]=pr[k];(src.data||[]).forEach(s=>S.sources[s.provider]=s);
+ for(const k in PM)S.profile[k]=pr[PM[k]]||"";
+ const ap={};a.data.forEach(x=>ap[x.job_id]=x);const cv={},cvr={};c.data.forEach(x=>cv[x.job_id]??=x.content);cl.data.forEach(x=>cvr[x.job_id]??=x);
+ S.jobs=j.data.map(r=>{const x=ap[r.id]||{};return {id:r.id,title:r.title,company:r.company,location:r.location,url:r.url,deadline:r.deadline||"",desc:r.description,score:r.score,why:r.why,missing:r.missing||[],ats:r.ats_score,atsText:r.ats_report,plan:r.prep_plan,
+  status:x.status||"Interested",applied:x.applied_on||"",interview:x.interview_on||"",followup:x.follow_up_on||"",notes:x.notes||"",cv:cv[r.id],cover:cvr[r.id]?.content,coverStyle:cvr[r.id]?.style,
+  appId:x.id,channel:x.channel||"portal",answers:x.screening_answers||"",fp:r.fingerprint,source:r.source||"manual",sector:r.sector||"",applyEmail:r.apply_email||"",howTo:r.how_to_apply||"",
+  dismissed:!!r.dismissed,isNew:!!r.is_new&&r.source!=="manual",expired:!!r.expired,first:r.first_seen_at}});
+ if(li.data[0]){const l=li.data[0];S.li={id:l.id,input:l.original||"",out:l.improved?.out||"",tips:l.improved?.tips||"",score:l.score}}
+ SNAP={p:JSON.stringify(profRow()),j:{},l:S.li.id?JSON.stringify(liRow()):""};
+ S.jobs.forEach(x=>SNAP.j[x.id]={job:JSON.stringify(jobRow(x)),app:JSON.stringify(appRow(x)),cv:x.cv,cover:x.cover})}
+async function saveSession(fb){await chk(sb.from("interview_sessions").insert({user_id:USER.id,job_id:sel,transcript:mock,feedback:fb}))}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s),uid=()=>crypto.randomUUID();
+async function ai(p,out,json){
+ try{busy=true;working(1);if(out){out.textContent="Thinking…";out.classList.add("thinking")}
+  const data=await invokeFn("ai",{prompt:p,json:!!json});
+  if(data.error)throw new AppError(data.error,{retryAfter:data.retry_after,code:data.code});
+  if(json)return data.json;if(out)out.textContent=data.text;return data.text}
+ catch(e){const ra=e.retryAfter;const m=ra?`${e.message} Try again in ${fmtWait(ra)}.`:"Could not complete: "+(e.message||"error");if(out)out.textContent=m;toast(e)}
+ finally{busy=false;working(-1);if(out)out.classList.remove("thinking")}}
+const P=()=>S.profile;
+// The master CV is the source of truth; the pasted CV text is the fallback until it is built.
+const cvText=()=>masterText(S.master)||P().cv||"";
+const ctx=()=>PF.map(([k,l])=>P()[k]?l+": "+P()[k]:"").filter(Boolean).join("\n")+"\nCANDIDATE CV:\n"+(cvText()||"(none provided)");
+const J=id=>S.jobs.find(j=>j.id===(id||sel));
+const jctx=j=>`JOB: ${j.title} at ${j.company}\n${j.desc}`;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+function badge(v){const n=v==="Alerts"?S.notes.filter(x=>!x.read).length:v==="Outbox"?S.outbox.filter(o=>["draft","approved","failed"].includes(o.status)).length:0;return n?`<b>${n}</b>`:""}
+// Inline SVG icons (Lucide-style, 24px grid, stroke = currentColor). "c x y r" = circle, "r x y w h rx" = rect, else a path.
+const ICON={grid:["r 3 3 7 7 1","r 14 3 7 7 1","r 14 14 7 7 1","r 3 14 7 7 1"],bell:["M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9","M10.3 21a1.94 1.94 0 0 0 3.4 0"],
+ file:["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z","M14 2v6h6","M16 13H8","M16 17H8","M10 9H8"],search:["c 11 11 8","m21 21-4.3-4.3"],
+ send:["m22 2-7 20-4-9-9-4Z","M22 2 11 13"],inbox:["M22 12h-6l-2 3h-4l-2-3H2","M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"],
+ users:["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2","c 9 7 4","M22 21v-2a4 4 0 0 0-3-3.87","M16 3.13a4 4 0 0 1 0 7.75"],list:["m3 17 2 2 4-4","m3 7 2 2 4-4","M13 6h8","M13 12h8","M13 18h8"],
+ sparkle:["M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"],mail:["r 2 4 20 16 2","m22 7-10 6L2 7"],
+ mic:["M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z","M19 10v2a7 7 0 0 1-14 0v-2","M12 19v3"],briefcase:["r 2 7 20 14 2","M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"],
+ trend:["M22 7 13.5 15.5 8.5 10.5 2 17","M16 7h6v6"],user:["M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2","c 12 7 4"],
+ sliders:["M4 21v-7","M4 10V3","M12 21v-9","M12 8V3","M20 21v-5","M20 12V3","M1 14h6","M9 8h6","M17 16h6"],logout:["M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4","m16 17 5-5-5-5","M21 12H9"],
+ sun:["c 12 12 4","M12 2v2","M12 20v2","m4.93 4.93 1.41 1.41","m17.66 17.66 1.41 1.41","M2 12h2","M20 12h2","m6.34 17.66-1.41 1.41","m19.07 4.93-1.41 1.41"],moon:["M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"],
+ menu:["M4 6h16","M4 12h16","M4 18h10"],x:["M18 6 6 18","M6 6l12 12"],
+ clip:["m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"]};
+function icon(n){const s=ICON[n];if(!s)return"";return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${s.map(p=>{const a=p.split(" ");
+ return a[0]==="c"?`<circle cx="${a[1]}" cy="${a[2]}" r="${a[3]}"/>`:a[0]==="r"?`<rect x="${a[1]}" y="${a[2]}" width="${a[3]}" height="${a[4]}" rx="${a[5]}"/>`:`<path d="${p}"/>`}).join("")}</svg>`}
+const VIEW_ICON={"Dashboard":"grid","Alerts":"bell","Master CV":"file","Find Jobs":"search","Apply":"send","Outbox":"inbox","Networking":"users","Application Tracker":"list","AI CV Optimizer":"sparkle","Cover Letter Generator":"mail","Interview Coach":"mic","LinkedIn Optimizer":"briefcase","Career Growth Advisor":"trend","My Career Profile":"user","Settings":"sliders"};
+function nav(){mobileNav();$("#nav").setAttribute("aria-label","Main");badgeTitle(S.notes.filter(x=>!x.read).length);$("#nav").innerHTML=`<h1><span class="logo">${icon("send")}</span><span class="wm">HirePilot</span></h1>`+VIEWS.map((v,i)=>v[0]==="|"?`<div class="sep">${v.slice(1)}</div>`:`<button type="button" class="item${i===view?" on":""}"${i===view?' aria-current="page"':""} onclick="go(${i})">${icon(VIEW_ICON[v])}${v}${badge(v)}</button>`).join("")+`<div class="nav-foot"><button type="button" class="item signout" onclick="signOut()">${icon("logout")}Sign out</button>${themeBtn()}</div>`}
+/** go(index) or go("View name"). */
+function go(i){const k=typeof i==="string"?VIEWS.indexOf(i):i;const to=k>=0&&VIEWS[k][0]!=="|"?k:0;
+ const run=()=>{view=to;nav();render();scrollTo(0,0);enterMain();if(VIEWS[view]==="Dashboard")countUp($("#main"))};
+ // Cross-fade between pages and slide the menu highlight (browsers with View Transitions; others switch instantly).
+ if(document.startViewTransition&&!reduceMotion()&&to!==view)document.startViewTransition(run);else run()}
+function head(t,s){return `<h2>${t}</h2><p class="sub">${s}</p>`}
+function jsel(){if(!S.jobs.length)return `<div class="note">Add a job first in Find Jobs. HirePilot works from real job descriptions you provide.</div>`;
+ if(!J())sel=S.jobs[0].id;return `<label>Job</label><select onchange="sel=this.value;render()">${S.jobs.map(j=>`<option value="${j.id}" ${j.id===sel?"selected":""}>${esc(j.title)} · ${esc(j.company)}</option>`).join("")}</select>`}
+function needProfile(){return cvText()?"":`<div class="note">Build your Master CV first (or add your CV text in My Career Profile).</div>`}
+function outBox(id,txt){return `<div class="out" id="${id}">${esc(txt||"")}</div>`}
+function dlbtn(id,name){return `<button class="g" onclick="down('${id}','${name}')">Download .txt</button><button class="g" onclick="down('${id}','${name}','html')">Download .html (print to PDF)</button><button class="g" onclick="navigator.clipboard&&navigator.clipboard.writeText($('#${id}').textContent)">Copy</button>`}
+function down(id,name,t){const x=$("#"+id).textContent;if(!x.trim())return;
+ const body=t==="html"?`<!DOCTYPE html><meta charset=utf-8><title>${esc(name)}</title><body style="font:14px/1.5 Georgia,serif;max-width:720px;margin:30px auto;white-space:pre-wrap">${esc(x)}</body>`:x;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:t==="html"?"text/html":"text/plain"}));a.download=name+(t==="html"?".html":".txt");a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const SCREENS={"Dashboard":()=>dash(),"Alerts":()=>alerts(),"Master CV":()=>mastercv(),"Find Jobs":()=>jobs(),"Apply":()=>apply(),"Outbox":()=>outbox(),"Networking":()=>networking(),
+ "Application Tracker":()=>tracker(),"AI CV Optimizer":()=>cvopt(),"Cover Letter Generator":()=>cover(),"Interview Coach":()=>coach(),"LinkedIn Optimizer":()=>linkedin(),
+ "Career Growth Advisor":()=>growth(),"My Career Profile":()=>profile(),"Settings":()=>settings()};
+function render(){SCREENS[VIEWS[view]]()}
+// A screen only draws itself while it is the screen being shown. AI actions redraw their screen when they finish;
+// without this guard, leaving a page during a slow AI call would yank you back to it when the answer arrived.
+const SCREEN_FN={"Dashboard":"dash","Alerts":"alerts","Master CV":"mastercv","Find Jobs":"jobs","Apply":"apply","Outbox":"outbox","Networking":"networking","Application Tracker":"tracker","AI CV Optimizer":"cvopt","Cover Letter Generator":"cover","Interview Coach":"coach","LinkedIn Optimizer":"linkedin","Career Growth Advisor":"growth","My Career Profile":"profile","Settings":"settings"};
+for(const [v,f] of Object.entries(SCREEN_FN)){const draw=window[f];window[f]=function(){if(VIEWS[view]!==v)return;return draw.apply(this,arguments)}}
+function pct(){const f=PF.map(x=>x[0]).concat("cv");return Math.round(100*f.filter(k=>k==="cv"?cvText():P()[k]).length/f.length)}
+function dash(){const js=S.jobs,sc=js.filter(j=>j.score!=null),now=new Date().toISOString().slice(0,10);
+ const av=sc.length?Math.round(sc.reduce((a,j)=>a+j.score,0)/sc.length):null,ats=js.filter(j=>j.ats!=null),aa=ats.length?Math.round(ats.reduce((a,j)=>a+j.ats,0)/ats.length):null;
+ const applied=js.filter(j=>j.applied),days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return[d.slice(5),applied.filter(j=>j.applied===d).length]}),mx=Math.max(1,...days.map(d=>d[1]));
+ const ints=js.filter(j=>j.interview>=now).sort((a,b)=>a.interview>b.interview?1:-1),fu=js.filter(j=>j.followup&&j.followup<=now&&!["Rejected","Offer Received"].includes(j.status));
+ const top=sc.filter(j=>!j.expired).sort((a,b)=>b.score-a.score).slice(0,3);
+ $("#main").innerHTML=head(`Welcome${P().name?", "+esc(P().name.split(" ")[0]):""}`,"Your career agent. Scores appear only after AI analyses your real data.")+
+ `<div class="grid">${[[pct(),"%","Profile complete"],[js.length,"","Jobs tracked"],[av,"%","Avg match score"],[aa,"%","CV ATS score"],[S.li.score,"","LinkedIn score"],[applied.length,"","Applications submitted"],[S.mocks,"","Mock interviews done"]].map(([n,u,l])=>`<div class="card stat"><b${n!=null?` data-count="${n}" data-suffix="${u}"`:""}>${n??"—"}${n!=null?u:""}</b><span>${l}</span></div>`).join("")}</div>
+ <div class="row"><div class="card"><b>Top recommendations</b>${top.length?top.map(j=>`<div class="rec" onclick="sel='${j.id}';go('Apply')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">${ring(j.score)}<div><b>${esc(j.title)}</b><span class="muted"> · ${esc(j.company)}</span><small>${esc(j.why||"")}</small></div></div>`).join(""):empty("sparkle","No scored jobs yet","Run a job search or score a vacancy to see your best matches here.")}</div>
+ <div class="card"><b>Upcoming interviews</b>${ints.length?ints.map(j=>`<p>${esc(j.interview)} · ${esc(j.title)}, ${esc(j.company)}</p>`).join(""):"<p class='sub'>None scheduled.</p>"}<b>Follow-ups due</b>${fu.length?fu.map(j=>`<p>${esc(j.company)} · due ${esc(j.followup)}</p>`).join(""):"<p class='sub'>None due.</p>"}</div></div>
+ <div class="card"><b>Applications, last 7 days</b><div class="bar" style="margin-bottom:22px">${days.map(d=>`<div style="height:${d[1]/mx*100}%"><small>${d[0]}</small></div>`).join("")}</div></div>
+ ${agentCard()}
+ <div class="note">Agent workflow: Master CV → agent finds and scores jobs → Apply (tailored CV, cover letter, answers) → you approve emails in the Outbox → agent tracks replies and drafts follow-ups. Nothing is sent without your approval.</div>`}
+function agentCard(){const on=Object.values(S.sources).filter(s=>s.enabled).length,drafts=S.outbox.filter(o=>["draft","approved","failed"].includes(o.status)).length,unread=S.notes.filter(n=>!n.read).length,newJobs=S.jobs.filter(j=>j.isNew).length;
+ const steps=[[mFilled(),"Build your Master CV","Master CV"],[on>0,"Choose job sources","Find Jobs"],...(S.status.gmail_ready===false?[]:[[!!S.status.gmail,"Connect Gmail","Settings"]])];
+ return `<div class="card"><b>Your agent</b><div class="grid" style="margin:10px 0 6px"><div class="stat"><b>${newJobs}</b><span>New jobs found</span></div><div class="stat"><b>${drafts}</b><span>Emails awaiting approval</span></div><div class="stat"><b>${unread}</b><span>Unread alerts</span></div><div class="stat"><b>${S.contacts.filter(c=>c.status==="messaged").length}</b><span>Contacts awaiting reply</span></div></div>
+ <div class="agent-foot">${steps.filter(s=>!s[0]).length?`<div class="setup">Setup: ${steps.map(([d,l,v])=>d?`<span class="pill ok">✓ ${l}</span>`:`<a class="pill" style="cursor:pointer" onclick="go('${v}')">${l} &rarr;</a>`).join("")}</div>`:`<div class="status"><span class="dot" aria-hidden="true"></span><span>Searching ${on} source${on===1?"":"s"} daily${S.lastRun?" · last run "+esc(new Date(S.lastRun).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})):""} · inbox checked every 30 min</span></div>`}
+ <div class="acts">${drafts?`<button onclick="go('Outbox')">Review ${drafts} email${drafts===1?"":"s"}</button>`:""}${unread?`<button class="g" onclick="go('Alerts')">${icon("bell")}Open alerts</button>`:""}</div></div></div>`}
+function profile(){$("#main").innerHTML=head("My Career Profile","Your targets and preferences, plus your original CV. Stored privately in your account. Your full record lives in Master CV.")+
+ `<div class="card"><div class="row">${PF.map(([k,l])=>`<div><label>${l}</label>${["exp","skills","certs","goals"].includes(k)?`<textarea id="p_${k}">${esc(P()[k])}</textarea>`:`<input id="p_${k}" value="${esc(P()[k])}">`}</div>`).join("")}</div>
+ <label>CV file (PDF, DOCX, TXT or MD; stored privately)</label><input type="file" accept=".pdf,.docx,.txt,.md" onchange="loadCv(this)"><textarea id="p_cv" style="min-height:200px">${esc(P().cv)}</textarea>
+ ${(S.docs||[]).map(d=>`<div>${esc(d.filename)} <button class="g" onclick="openDoc('${d.id}')">Open</button><button class="g" onclick="delDoc('${d.id}')">Delete</button></div>`).join("")}<div class="note">Uploading a PDF, DOCX, TXT or MD file fills the CV text below automatically. Scanned PDFs (photos of pages) have no text: paste the text instead. Then open Master CV and press Build.</div><label>CV text</label>
+ <button onclick="saveP()">Save profile</button><button class="g" onclick="extract()">Extract structured profile with AI</button>${outBox("ex",P().parsed)}</div>`}
+async function loadCv(el){const f=el.files[0];if(!f)return;
+ // Keep anything typed in the form: the upload redraws it.
+ saveP2();
+ const ext=(f.name.split(".").pop()||"").toLowerCase(),mt={pdf:"application/pdf",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",txt:"text/plain",md:"text/markdown"}[ext];
+ if(!mt)return toast("Use a PDF, DOCX, TXT or MD file.");if(f.size>10485760)return toast("File is over 10 MB.");
+ const path=`${USER.id}/${Date.now()}-${f.name.replace(/[^\w.-]/g,"_")}`;
+ try{await chk(sb.storage.from("cvs").upload(path,f,{contentType:mt}).then(r=>r));let text=null;
+  try{text=(await fileText(f,ext))||null}catch(e){toast("Stored, but the text could not be read: "+e.message)}
+  const d=await chk(sb.from("documents").insert({user_id:USER.id,storage_path:path,filename:f.name,mime:mt,extracted_text:text}).select("id,filename,storage_path").single());
+  S.docs.unshift(d);if(text){P().cv=P().cv&&!confirm("Replace the current CV text with the text from this file?\n(Cancel keeps the current text; the file is still used when you build your Master CV.)")?P().cv:text;save()}
+  profile();toast(text?"Uploaded and text read. Next: open Master CV and press Build.":"Uploaded and stored privately. No text found (scanned PDF?): paste the text below.")}
+ catch(e){toast("Upload failed: "+(e.message||e))}}
+async function openDoc(id){const d=S.docs.find(x=>x.id===id);const {data,error}=await sb.storage.from("cvs").createSignedUrl(d.storage_path,60);if(error)return toast(error.message);window.open(data.signedUrl,"_blank","noopener")}
+async function delDoc(id){const d=S.docs.find(x=>x.id===id);if(!confirm("Delete this file?"))return;await sb.storage.from("cvs").remove([d.storage_path]);await sb.from("documents").delete().eq("id",id);S.docs=S.docs.filter(x=>x.id!==id);profile()}
+function saveP(){if(!validate({p_linkedin:["linkedin"]}))return;PF.map(x=>x[0]).concat("cv").forEach(k=>P()[k]=$("#p_"+k).value.trim());save();go("My Career Profile");toast("Profile saved.")}
+async function extract(){saveP2();const r=await ai("Extract from this candidate data, using only what is stated: Education, Work experience, Skills, Achievements, Certifications, Projects, and a professional summary (draft, 3 sentences, using only supported facts).\n"+ctx(),$("#ex"));if(r){P().parsed=r;save()}}
+function saveP2(){PF.map(x=>x[0]).concat("cv").forEach(k=>{const e=$("#p_"+k);if(e)P()[k]=e.value.trim()});save()}
+// Find Jobs screen: jobs() lives in agent.js.
+function addJob(){if(!validate({j_t:["required"],j_x:["required"],j_u:["https"],j_e:["email"]}))return;const em=($("#j_e")||{value:""}).value.trim();const j={id:uid(),title:$("#j_t").value.trim(),company:$("#j_c").value.trim(),location:$("#j_l").value.trim(),url:$("#j_u").value.trim(),deadline:$("#j_d").value,desc:$("#j_x").value.trim(),status:"Interested",notes:"",source:"manual",applyEmail:/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(em)?em:""};
+ if(S.jobs.some(o=>norm(o.title+(o.company||""))===norm(j.title+j.company))){fieldError($("#j_t"),"This vacancy (same title and company) is already in your list.");return toast("This vacancy is already in your list.",{type:"warning"})}S.jobs.unshift(j);save();jobs();toast(`Added "${j.title}". Score it to see how well you match.`,{type:"success"})}
+function del(id){if(confirm("Delete this job and its application record?")){S.jobs=S.jobs.filter(j=>j.id!==id);save();jobs()}}
+async function score(id,b){const j=J(id);if(!cvText())return toast("Build your Master CV first, so the AI has something to compare.",{type:"warning",action:{label:"Open Master CV",run:()=>go("Master CV")}});b.disabled=true;b.textContent="Scoring…";
+ const r=await ai(`Score how well this candidate fits the job, strictly from evidence. JSON: {"score":0-100,"why":"2 sentences explaining the match","missing":["missing skills or qualifications, max 5"],"shortlist":true|false}\n${ctx()}\n${jctx(j)}`,null,true);
+ if(r&&typeof r.score==="number"){j.score=Math.round(r.score);j.why=r.why;j.missing=r.missing||[]}save();jobs()}
+function cvopt(){$("#main").innerHTML=head("AI CV Optimizer","Tailors your CV to one job. Never invents facts; it asks for missing information.")+`<div class="card">${jsel()}${needProfile()}<button onclick="runCv()">Optimize CV</button><button class="g" onclick="runAts()">ATS &amp; keyword report</button>${outBox("o1",J()?.cv)}${J()?.cv?dlbtn("o1","optimized-cv"):""}<div class="out" id="o2">${esc(J()?.atsText||"")}</div>
+ <details><summary>Original CV</summary><div class="out">${esc(P().cv||"")}</div></details></div>`}
+async function runCv(){const j=J();if(!j||!cvText())return;$("#o1").textContent="Thinking…";const r=await genCv(j);if(r){j.cv=r;save();if(VIEWS[view]==="AI CV Optimizer")cvopt()}else{const o=$("#o1");if(o)o.textContent=""}}
+async function runAts(){const j=J();if(!j||!cvText())return;const r=await ai(`ATS analysis of the candidate CV against the job. JSON: {"score":0-100,"matched":[keywords found],"missing":[keywords absent],"format_issues":[strings],"improvements":[strings]}\n${ctx()}\n${jctx(j)}`,null,true);
+ if(r){j.ats=Math.round(r.score);j.atsText=`ATS score: ${j.ats}/100\nMatched: ${(r.matched||[]).join(", ")}\nMissing: ${(r.missing||[]).join(", ")}\nFormat: ${(r.format_issues||[]).join("; ")}\nImprove: ${(r.improvements||[]).join("; ")}`;save();const o=$("#o2");if(o)o.textContent=j.atsText}}
+function linkedin(){$("#main").innerHTML=head("LinkedIn Optimizer","Paste your current profile text. HirePilot cannot edit LinkedIn; you copy the improvements yourself.")+`<div class="card"><label>Your current LinkedIn headline, About and experience</label><textarea id="li_in" style="min-height:160px">${esc(S.li.input||"")}</textarea><button onclick="runLi()">Generate improvements</button><button class="g" onclick="scoreLi()">Profile strength score</button>${S.li.score!=null?`<span class="pill">${S.li.score}/100</span>`:""}${outBox("lo",S.li.out)}${dlbtn("lo","linkedin")}<div class="out">${esc(S.li.tips||"")}</div></div>`}
+async function runLi(){S.li.input=$("#li_in").value;const r=await ai(`Rewrite for LinkedIn using only supported facts: 5 headline options, an About section, improved experience descriptions, skills to add, Featured section ideas, certifications/education tips. Ready to copy.\nPROFILE TEXT:\n${S.li.input}\n${ctx()}`,$("#lo"));if(r){S.li.out=r;save()}}
+async function scoreLi(){S.li.input=$("#li_in").value;const r=await ai(`Score this LinkedIn profile text. JSON: {"score":0-100,"tips":["prioritized actionable improvements"]}\n${S.li.input}\n${ctx()}`,null,true);if(r){S.li.score=Math.round(r.score);S.li.tips="Priorities:\n"+(r.tips||[]).map((t,i)=>(i+1)+". "+t).join("\n");save();linkedin()}}
+function cover(){$("#main").innerHTML=head("Cover Letter Generator","Tailored to the company and role. Edit freely before use.")+`<div class="card">${jsel()}${needProfile()}<label>Style</label><select id="cs">${["Professional","Confident","Concise","Enthusiastic","Executive"].map(s=>`<option>${s}</option>`).join("")}</select><button onclick="runCl()">Generate / regenerate</button><textarea id="clt" style="min-height:300px;margin-top:10px">${esc(J()?.cover||"")}</textarea><button class="g" onclick="J().cover=$('#clt').value;save()">Save edits</button><div id="clo" style="display:none"></div><button class="g" onclick="$('#clo').textContent=$('#clt').value;down('clo','cover-letter')">Download .txt</button><button class="g" onclick="navigator.clipboard&&navigator.clipboard.writeText($('#clt').value)">Copy</button></div>`}
+async function runCl(){const j=J();if(!j||!cvText())return;const t=$("#clt");const r=await ai(`Write a ${$("#cs").value} cover letter for this job. Use only real experience from the candidate data, name the company and role, pick the 2-3 most relevant strengths, avoid cliches and generic AI phrasing, under 330 words. If key info is missing, add a final line "[Please confirm: ...]".\n${ctx()}\n${jctx(j)}`,t);if(r){t.value=r;j.cover=r;j.coverStyle=$("#cs").value;save()}}
+function coach(){$("#main").innerHTML=head("Interview Coach","Preparation plan, STAR coaching and one-question-at-a-time mock interviews.")+`<div class="card">${jsel()}${needProfile()}<button onclick="runPlan()">Interview prep plan</button><button class="g" onclick="startMock()">Start mock interview</button>${outBox("pl",J()?.plan)}${J()?.plan?dlbtn("pl","interview-plan"):""}</div><div class="card" id="mk" style="display:${mock.length?"block":"none"}"><div id="mc"></div><textarea id="ma" placeholder="Your answer"></textarea><button onclick="ans()">Send answer</button><button class="g" onclick="endMock()">End &amp; get feedback</button><span id="mic"></span></div>`;drawMock();mic()}
+async function runPlan(){const j=J();if(!j||!cvText())return;const r=await ai(`Build an interview preparation plan for this candidate and job. Sections: Company/role overview (only what the job text supports; say if unknown), Likely questions (HR, technical, behavioral, situational, role-specific), STAR drafts built ONLY from the candidate's real experience (mark gaps to fill), Questions to ask the interviewer, Salary negotiation tips, 30-second introduction, Interview-day checklist, a 5-day study plan.\n${ctx()}\n${jctx(j)}`,$("#pl"));if(r){j.plan=r;save()}}
+function drawMock(){const c=$("#mc");if(!c)return;c.innerHTML=mock.map(m=>`<div class="msg ${m.r==="assistant"?"a":"u"}">${esc(m.content)}</div>`).join("")}
+async function turn(){const j=J();const o=document.createElement("div");o.className="msg a";$("#mc").appendChild(o);const r=await ai(`You are a realistic interviewer for ${j.title} at ${j.company}. Ask exactly ONE question at a time, mixing behavioral, technical and situational. After each candidate answer, give 2 lines of feedback (relevance, structure, evidence) and a score /10, then ask the next question. Job and candidate:\n${jctx(j)}\n${ctx()}\nTranscript so far:\n${mock.map(m=>m.r.toUpperCase()+": "+m.content).join("\n")||"(start)"}\nRespond as the interviewer.`,o);if(r){mock.push({r:"assistant",content:r});}drawMock()}
+function startMock(){if(!J()||!cvText())return;mock=[];$("#mk").style.display="block";turn()}
+function ans(){const t=$("#ma").value.trim();if(!t||busy)return;mock.push({r:"user",content:t});$("#ma").value="";drawMock();turn()}
+async function endMock(){const o=document.createElement("div");o.className="msg a";$("#mc").appendChild(o);await ai(`Give final mock-interview feedback: overall score /100, per-answer scores, strengths, weaknesses, improved sample answers (using only the candidate's real experience), and a personalized improvement plan.\n${mock.map(m=>m.r.toUpperCase()+": "+m.content).join("\n")}\n${ctx()}`,o);try{await saveSession(o.textContent);S.mocks++}catch(e){toast("Could not save interview: "+e.message)}}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||!$("#mic"))return;$("#mic").innerHTML=`<button class="g" id="mb" type="button">${icon("mic")}Dictate</button>`;
+ $("#mb").onclick=()=>{const r=new R();r.interimResults=false;r.onresult=e=>{$("#ma").value+=" "+e.results[0][0].transcript};r.onerror=()=>toast("Voice input unavailable");r.start()}}
+function tracker(){const now=new Date().toISOString().slice(0,10);$("#main").innerHTML=head("Application Tracker","Update status, dates and notes. Follow-ups and interviews feed your dashboard.")+`<div class="card tw"><table><tr><th>Role</th><th>Status</th><th>Applied</th><th>Interview</th><th>Follow-up</th><th>CV/CL</th><th>Notes</th></tr>${S.jobs.filter(j=>!j.dismissed&&(j.status!=="Interested"||j.cv||j.cover||j.source==="manual")).map(j=>`<tr><td><a style="cursor:pointer;color:inherit" onclick="sel='${j.id}';go('Apply')">${esc(j.title)}</a><br><small>${esc(j.company)}${j.channel==="email"?" · by email":""}</small></td><td><select onchange="up('${j.id}','status',this.value)">${STAGES.map(s=>`<option ${s===j.status?"selected":""}>${s}</option>`).join("")}</select></td><td><input type="date" value="${j.applied||""}" onchange="up('${j.id}','applied',this.value)"></td><td><input type="date" value="${j.interview||""}" onchange="up('${j.id}','interview',this.value)"></td><td><input type="date" value="${j.followup||""}" onchange="up('${j.id}','followup',this.value)" style="${j.followup&&j.followup<=now?"border-color:var(--bad)":""}"></td><td>${j.cv?"CV ✓ ":""}${j.cover?"CL ✓":""}</td><td><input value="${esc(j.notes)}" onchange="up('${j.id}','notes',this.value)"></td></tr>`).join("")||"<tr><td>No applications yet.</td></tr>"}</table></div><div class="note">Shows vacancies you are working on (agent-found jobs appear here once you prepare or apply). Email applications update automatically when sent; replies and interview invitations update the status from your Gmail.</div>`}
+function up(id,k,v){J(id)[k]=v;save()}
+function growth(){$("#main").innerHTML=head("Career Growth Advisor","Prioritized, practical recommendations from your profile and the jobs you track.")+`<div class="card">${needProfile()}<button onclick="runG()">Generate growth plan</button>${outBox("go",S.growth)}</div>`}
+async function runG(){const r=await ai(`Create a prioritized career growth plan: top 5 skill gaps (use the tracked jobs' repeated requirements), courses/certifications to take (name types and providers; say to verify current details), career paths, in-demand skills, transferable skills, 3 portfolio projects, salary-negotiation prep, positioning improvements. Rank by impact.\n${ctx()}\nTRACKED JOBS:\n${S.jobs.map(j=>j.title+" at "+j.company+" (missing: "+(j.missing||[]).join(", ")+")").join("\n")||"none"}`,$("#go"));if(r){S.growth=r;save()}}
+function settings(){const tm=document.documentElement.dataset.theme||"system";$("#main").innerHTML=head("Settings","Account, appearance, Gmail, agent, alerts and privacy.")+`<div class="card"><b>Appearance</b><p class="sub" style="margin:4px 0 8px">System follows your computer's light or dark setting.</p><label for="theme_sel">Theme</label><select id="theme_sel" onchange="setTheme(this.value)">${[["system","System"],["light","Light"],["dark","Dark"]].map(([v,l])=>`<option value="${v}" ${tm===v?"selected":""}>${l}</option>`).join("")}</select></div>`+agentSettings()+`<div class="card"><p>Signed in as <b>${esc(USER.email)}</b></p><label>Email summary frequency</label><select onchange="S.alert=this.value;save()">${["off","daily","weekly"].map(a=>`<option ${S.alert===a?"selected":""}>${a}</option>`).join("")}</select><div class="note">In-app alerts are always on. The email summary is sent from your connected Gmail to yourself.</div>
+ <p>Your data is stored in your private Supabase account and is only readable by you. AI features send the relevant profile, job and email text to the AI provider through secure server functions. Gmail access tokens are kept on the server and never reach the browser.</p>
+ <button class="g" onclick="signOut()">Sign out</button><button class="g" onclick="wipe()">Delete all my data</button><button class="g" onclick="delAcct()">Delete my account</button></div>`}
+async function wipe(){if(!confirm("Delete ALL your jobs, documents and profile data? This cannot be undone."))return;
+ try{const {data}=await sb.storage.from("cvs").list(USER.id);if(data?.length)await sb.storage.from("cvs").remove(data.map(f=>USER.id+"/"+f.name));
+  for(const t of ["outbox","inbox_messages","contacts","jobs","linkedin_reviews","interview_sessions","documents","notifications","agent_runs","job_sources"])await chk(sb.from(t).delete().eq("user_id",USER.id));
+  await chk(sb.from("profiles").delete().eq("id",USER.id));await loadAll();go(0);toast("All data deleted.")}catch(e){toast("Delete failed: "+(e.message||e))}}
+async function delAcct(){if(!confirm("Permanently delete your account and all data?"))return;
+ const {error}=await sb.functions.invoke("delete-account");if(error)return toast("Could not delete account: "+error.message);await signOut()}
+// "local": sign out on this device only (the default would end the session on every device you use).
+async function signOut(){await sb.auth.signOut({scope:"local"})}
+function showAuth(){document.body.classList.remove("in");const a=$("#auth");a.style.display="block";
+ a.innerHTML=`<div class="auth-theme">${themeBtn()}</div><section class="hero"><div class="brand"><span class="logo-lg">${icon("send")}</span>HirePilot</div>
+ <h1>Your job search,<br><em>piloted.</em></h1>
+ <p>HirePilot searches UN, development and private-sector job boards every morning, tailors your CV and cover letter for each role, and drafts every email for you to approve.</p>
+ <ul><li>${icon("search")}<span><b>Live search</b> across UN Careers, UNDP, UNHCR and Pakistani job boards</span></li><li>${icon("file")}<span><b>Tailored applications</b> built only from your real experience</span></li><li>${icon("inbox")}<span><b>Nothing is sent</b> until you approve it</span></li></ul></section>
+ <div class="card auth-card"><h2>Welcome</h2><p class="sub">Sign in, or create a free account in seconds.</p>
+ <form novalidate onsubmit="event.preventDefault();authDo('in')"><label for="ae">Email</label><input id="ae" type="email" autocomplete="email" placeholder="you@example.com"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+ <div class="auth-actions"><button type="submit">Sign in</button><button type="button" class="g" onclick="authDo('up')">Create account</button></div>
+ <button type="button" class="link" onclick="authDo('reset')">Forgot password?</button></form><p id="am" class="sub" role="alert"></p></div>`}
+// Supabase's raw auth errors, said plainly (the free plan's email limit is the usual culprit).
+function authMsg(err){const t=String(err&&err.message||err||"");
+ if(/rate limit/i.test(t))return "Too many emails sent in the last hour (Supabase free plan limit). Wait an hour, or ask the admin to turn off \"Confirm email\" in Supabase (Authentication > Sign In / Providers > Email).";
+ if(/not confirmed/i.test(t))return "This email is not confirmed yet. Open the link in the confirmation email, or ask the admin to confirm your account in Supabase.";
+ if(/already registered|already exists/i.test(t))return "An account with this email already exists. Use Sign in (or Forgot password).";
+ if(/invalid login/i.test(t))return "Wrong email or password.";
+ return t}
+async function authDo(k){const e=$("#ae").value.trim(),p=$("#ap").value,m=$("#am");m.textContent="";
+ if(!validate(k==="reset"?{ae:["required","email"]}:{ae:["required","email"],ap:["required","min8"]})){if(!e)m.textContent="Enter your email.";return}
+ if(k==="reset"){const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0]});m.textContent=error?authMsg(error):"If that account exists, a reset email was sent.";return}
+ working(1);const {data,error}=k==="up"?await sb.auth.signUp({email:e,password:p}):await sb.auth.signInWithPassword({email:e,password:p});
+ working(-1);
+ if(error){const w=waitFromText(error.message);m.textContent=authMsg(error);if(w)toast(new AppError("Too many sign-in attempts from this device.",{retryAfter:w,code:"auth_wait"}));else if(/rate limit/i.test(error.message))toast(new AppError("The free email limit for this hour is used up.",{retryAfter:3600,code:"auth_wait"}))}
+ else if(k==="up"&&!data.session)m.textContent="Check your email to confirm your account, then sign in."}
+async function start(){$("#auth").style.display="none";
+ try{await loadAll();document.body.classList.add("in");view=0;
+  const g=(location.hash.match(/gmail=([\w-]+)/)||[])[1];if(g){history.replaceState(null,"",location.pathname+location.search);
+   toast({connected:"Gmail connected.",cancelled:"Gmail connection cancelled.",expired:"That Gmail link expired. Try again.","no-refresh-token":"Google did not grant offline access. Remove HirePilot at myaccount.google.com/permissions and connect again.","missing-permission":"Please tick both Gmail permissions when connecting."}[g]||"Gmail connection failed.");if(g==="connected")view=VIEWS.indexOf("Settings")}
+  nav();render();startPolling();
+  agentCall("status").then(s=>{S.status={...S.status,...s};if(["Settings","Find Jobs","Outbox","Alerts","Dashboard"].includes(VIEWS[view]))render()}).catch(()=>{})}
+ catch(e){$("#auth").style.display="block";$("#auth").innerHTML=`<div class="card"><p>Could not load your data: ${esc(e.message||e)}</p><p class="sub">Check that the database migration has been applied (see README).</p><button onclick="start()">Retry</button><button class="g" onclick="signOut()">Sign out</button></div>`}}
+function boot(){const C=window.HP_CONFIG||{};
+ if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){$("#auth").style.display="block";$("#auth").innerHTML='<div class="card"><h2>Setup needed</h2><p>Copy <code>config.example.js</code> to <code>config.js</code> and add your Supabase project URL and anon key. See README.md.</p></div>';return}
+ sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+ sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>{
+  if(ev==="PASSWORD_RECOVERY"){const n=prompt("Enter a new password (8+ characters)");if(n&&n.length>=8)sb.auth.updateUser({password:n}).then(r=>toast(r.error?r.error.message:"Password updated."))}
+  if(s?.user){if(!USER||USER.id!==s.user.id){USER=s.user;start()}}else{USER=null;showAuth()}},0)})}
+boot();
+</script>
+<script src="aurora.js" defer></script></body></html>

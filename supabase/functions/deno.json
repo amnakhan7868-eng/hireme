@@ -1,0 +1,9 @@
+{
+  "nodeModulesDir": "none",
+  "lint": {
+    "rules": {
+      "tags": ["recommended"],
+      "exclude": ["no-explicit-any", "no-import-prefix"]
+    }
+  }
+}
