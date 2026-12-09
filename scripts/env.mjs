@@ -121,7 +121,7 @@ export async function live(values) {
       out.push(r.ok ? `  ✓ ${name} (${model}): answered` : `  ✗ ${name} (${model}): rejected (${r.status})${reason ? " " + reason : ""}`);
     } catch (e) { out.push(`  ? ${name}: could not reach the service (${e.message})`); }
   }
-  if (values.JSEARCH_API_KEY) await probe("JSearch key", "https://jsearch.p.rapidapi.com/search?query=accountant&country=pk&num_pages=1", { "X-RapidAPI-Key": values.JSEARCH_API_KEY, "X-RapidAPI-Host": "jsearch.p.rapidapi.com" });
+  if (values.JSEARCH_API_KEY) await probe("JSearch key", "https://jsearch.p.rapidapi.com/search-v2?query=accountant&country=pk&num_pages=1&fields=job_title", { "X-RapidAPI-Key": values.JSEARCH_API_KEY, "X-RapidAPI-Host": "jsearch.p.rapidapi.com" });
   if (values.GOOGLE_CLIENT_ID) out.push("  - Google client: checked when you press Connect Gmail in the app (it cannot be tested without signing in)");
   return out;
 }

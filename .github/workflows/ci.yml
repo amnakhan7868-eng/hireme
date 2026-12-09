@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - name: Lint Edge Functions
+        run: npm run lint
+      - name: Type-check Edge Functions
+        run: npm run check:functions
+      - name: Tests (database RLS, functions, web, scripts)
+        run: npm test
+      # Scans the WHOLE git history (not just the new commits), so it also works on a repository's first push,
+      # where gitleaks-action fails trying to diff against a parent of the first commit.
+      - name: Scan the whole history for committed secrets
+        env:
+          GITLEAKS_VERSION: 8.24.3
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks git . --redact --verbose --no-banner

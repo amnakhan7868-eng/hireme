@@ -163,9 +163,11 @@ const jsearch: Fetcher = async (cfg, prefs, c) => {
   const out: Job[] = [];
   // Free plan = 200 requests/month: at most 3 queries per run.
   for (const q of queriesFrom(cfg, prefs).slice(0, 3)) {
-    const p = new URLSearchParams({ query: q, page: "1", num_pages: "1", country: String(cfg.country ?? "pk").toLowerCase(), date_posted: String(cfg.date_posted ?? "week") });
-    const r = await get(c, `https://jsearch.p.rapidapi.com/search?${p}`, { headers: { "X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com" } });
-    for (const j of r.data ?? []) out.push({
+    const p = new URLSearchParams({ query: q, num_pages: "1", country: String(cfg.country ?? "pk").toLowerCase(), date_posted: String(cfg.date_posted ?? "week") });
+    // API v5 (verified live 2026-12-09): the endpoint is /search-v2 (old /search answers 404) and jobs sit in data.jobs.
+    const r = await get(c, `https://jsearch.p.rapidapi.com/search-v2?${p}`, { headers: { "X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com" } });
+    const list: any[] = Array.isArray(r.data) ? r.data : Array.isArray(r.data?.jobs) ? r.data.jobs : [];
+    for (const j of list) out.push({
       source: "jsearch", external_id: String(j.job_id), title: j.job_title ?? "", company: j.employer_name ?? "", location: j.job_location || [j.job_city, j.job_country].filter(Boolean).join(", "),
       country: j.job_country ?? null, description: j.job_description ?? "", url: j.job_apply_link ?? j.job_google_link ?? "", posted_at: isoTime(j.job_posted_at_datetime_utc),
       salary_text: j.job_min_salary ? `${j.job_min_salary}-${j.job_max_salary ?? ""} ${j.job_salary_period ?? ""}`.trim() : null, sector: classifySector(j.employer_name ?? ""),

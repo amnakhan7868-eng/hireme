@@ -25,7 +25,7 @@ const fmtWait = (s) => {
 };
 const clockIn = (s) => new Date(Date.now() + s * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const ERR_TITLE = { session: "Signed out", ai_hourly_limit: "AI limit reached", ai_provider_limit: "AI services are busy", cooldown: "Just a moment", auth_wait: "Too many attempts", ai_failed: "AI couldn't answer" };
+const ERR_TITLE = { session: "Signed out", ai_hourly_limit: "AI limit reached", ai_provider_limit: "AI services are busy", cooldown: "Just a moment", auth_wait: "Too many attempts", ai_failed: "AI couldn't answer", setup: "One more step" };
 
 // ======================= Notifications =======================
 const T_ICON = {
@@ -80,7 +80,7 @@ function notify(message, o = {}) {
 function toast(m, o) {
   if (m instanceof Error) {
     const ra = m.retryAfter || waitFromText(m.message);
-    return notify(m.message, { type: ra ? "warning" : "error", title: ERR_TITLE[m.code] || (ra ? "Please wait" : "Something went wrong"), retryAfter: ra, ...o });
+    return notify(m.message, { type: ra || m.code === "setup" ? "warning" : "error", title: ERR_TITLE[m.code] || (ra ? "Please wait" : "Something went wrong"), retryAfter: ra, ...o });
   }
   return notify(m, o);
 }

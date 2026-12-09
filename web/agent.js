@@ -146,13 +146,17 @@ function jobs(){const now=today(),pr=S.prefs,kw=(pr.keywords&&pr.keywords.length
  <button onclick="sel='${j.id}';go('Apply')">Apply</button><button class="g" onclick="score('${j.id}',this)">${j.score!=null?"Re-score":"Score match"}</button><button class="g" onclick="sel='${j.id}';go('Networking')">Find people</button><button class="g" onclick="dismiss('${j.id}')">${j.dismissed?"Restore":"Dismiss"}</button><button class="g" onclick="del('${j.id}')">Delete</button></div>`}).join("")||empty("search","No jobs yet","Turn on job sources in Search settings, then run a search. Or paste a vacancy above.",`<button onclick="JF.setup=true;jobs()">Open search settings</button>`)}`;
  const fresh=S.jobs.filter(j=>j.isNew).map(j=>j.id);if(fresh.length){sb.from("jobs").update({is_new:false}).in("id",fresh).then(()=>{});S.jobs.forEach(j=>j.isNew=false)}}
 function dismiss(id){const j=J(id);j.dismissed=!j.dismissed;save();jobs()}
-async function saveSearch(b){await busyBtn(b,"Saving…",async()=>{
+async function saveSearch(b){await busyBtn(b,"Saving…",async()=>{await storeSearch();toast("Search settings saved.");jobs()})}
+/** Saves what is on the settings panel (keywords, filters, ticked sources). Used by Save and by Run search now. */
+async function storeSearch(){
  S.prefs={keywords:lines($("#sp_k").value),exclude:lines($("#sp_x").value),locations:lines($("#sp_l").value),sectors:[...document.querySelectorAll(".sp_s:checked")].map(x=>x.value),remote_ok:$("#sp_r").checked};
  S.cfg.min_match=Math.max(0,Math.min(100,+$("#sp_m").value||60));
  const rows=PROV.map(([p])=>({user_id:USER.id,provider:p,enabled:$("#so_"+p).checked,config:cfgParse(p,($("#sc_"+p)||{value:""}).value)}));
  const d=await chk(sb.from("job_sources").upsert(rows,{onConflict:"user_id,provider"}).select("*"));S.sources={};(d||rows).forEach(r=>S.sources[r.provider]=r);
- await save();toast("Search settings saved.");jobs()})}
-async function runSearchNow(b){await busyBtn(b,"Searching all sources…",async()=>{if(!Object.values(S.sources).some(s=>s.enabled)){JF.setup=true;jobs();throw new Error("Choose your sources first, then Save search settings.")}
+ await save()}
+async function runSearchNow(b){await busyBtn(b,"Searching all sources…",async()=>{
+ if($("#so_un_careers"))await storeSearch(); // settings panel is open: use what is ticked there, no separate Save needed
+ if(!Object.values(S.sources).some(s=>s.enabled)){JF.setup=true;jobs();throw new AppError("Tick at least one job source under Sources (for example UN Careers, UNDP jobs or RSS feeds), then press Run search now.",{code:"setup"})}
  const r=await agentCall("search");const bad=(r.sources||[]).filter(s=>s.error);
  toast(`Found ${r.found}, ${r.matched} fit your settings, ${r.added} new, ${r.good} strong matches.${bad.length?" Problem sources: "+bad.map(s=>s.provider).join(", "):""}`);await loadAll();jobs()})}
 async function parseVacancy(b){const t=$("#j_paste").value.trim();if(!validate({j_paste:["required","min40"]}))return;

@@ -60,6 +60,17 @@ const since=n=>calls.slice(n);
  ok(up&&up[3].onConflict==="user_id,provider"&&up[2].find(r=>r.provider==="rss").config.feeds[0].name==="Mustakbil"&&up[2].find(r=>r.provider==="reliefweb").config.country_iso3==="PAK","search sources saved with parsed configs");
  ok(calls.some(c=>c[0]==="profiles"&&c[1]==="upsert"&&(c[2].search_prefs.keywords||[]).join()==="Monitoring,Evaluation"),"search preferences saved on the profile");
  await w.runSearchNow(d.createElement("button"));ok(calls.some(c=>c[0]==="fn"&&c[2]&&c[2].action==="search"),"Run search now calls the agent");
+ // Ticking a source and pressing Run search (without Save) saves first, then searches
+ w.go("Find Jobs");w.eval("JF.setup=true");w.jobs();d.querySelectorAll('[id^="so_"]').forEach(x=>x.checked=false);d.querySelector("#so_undp").checked=true;
+ let n0=calls.length;await w.runSearchNow(d.createElement("button"));await wait(30);
+ const after=calls.slice(n0),up2=after.find(c=>c[0]==="job_sources"&&c[1]==="upsert");
+ ok(up2&&up2[2].find(r=>r.provider==="undp").enabled&&after.some(c=>c[0]==="fn"&&c[2]&&c[2].action==="search"),"Run search now saves the ticked sources, then searches (no separate Save needed)");
+ // Nothing ticked: a friendly warning, no search
+ w.go("Find Jobs");w.eval("JF.setup=true");w.jobs();d.querySelectorAll('[id^="so_"]').forEach(x=>x.checked=false);
+ n0=calls.length;await w.runSearchNow(d.createElement("button"));await wait(30);
+ const sTo=d.querySelector("#toast .t");
+ ok(!calls.slice(n0).some(c=>c[0]==="fn"&&c[2]&&c[2].action==="search")&&/One more step/.test(sTo?.textContent||"")&&/t-warning/.test(sTo?.className||""),"no sources ticked: 'One more step' warning, not an error, and no search");
+ w.go("Find Jobs");w.eval("JF.setup=true");w.jobs();d.querySelector("#so_rss").checked=true;await w.storeSearch(); // leave a source on for later steps
 
  // Apply -> email draft with PDF attachments
  // runSearchNow reloaded everything from the (empty) mock DB: put the job and master CV back.
